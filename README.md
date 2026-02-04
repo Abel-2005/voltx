@@ -90,16 +90,22 @@ git clone https://github.com/<your-username>/voltx.git
 cd voltx
 ```
 2️⃣ Create & Activate Virtual Environment
+```
 python -m venv env
 env\Scripts\activate   # Windows
+```
 3️⃣ Install Dependencies
+```
 pip install django mysqlclient python-dotenv
+```
 🛢 Database Setup (MySQL)
 🔹 Create Database
+```
 CREATE DATABASE voltx;
+```
 🔹 Create .env File
 Create a .env file in the project root (shop/) and add:
-
+```
 SECRET_KEY=your_secret_key
 DEBUG=True
 
@@ -112,12 +118,17 @@ DB_PORT=3306
 EMAIL_HOST_USER=your_email@gmail.com
 EMAIL_HOST_PASSWORD=your_gmail_app_password
 ⚠️ .env is ignored in Git for security reasons.
+```
 
 🔹 Apply Migrations
+```
 python manage.py makemigrations
 python manage.py migrate
+```
 🔹 Run Server
+```
 python manage.py runserver
+```
 Visit 👉 http://127.0.0.1:8000/
 
 
