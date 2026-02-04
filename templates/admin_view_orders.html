@@ -1,0 +1,85 @@
+{% include "admin_nav.html" %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>View Orders | VoltX Admin</title>
+
+    <style>
+        body {
+            background: #111;
+            color: #fff;
+            font-family: Arial;
+            margin: 0;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1e1e1e;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        th {
+            background: #000;
+            color: #00ffd5;
+        }
+
+        img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 6px;
+            padding: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>All Orders</h2>
+
+        <table>
+            <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Product</th>
+                <th>Image</th>
+                <th>Price</th>
+                <th>Ordered On</th>
+            </tr>
+
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.user.username }}</td>
+                <td>{{ order.user.email }}</td>
+                <td>{{ order.product.name }}</td>
+                <td>
+                    <img src="{{ order.product.image.url }}">
+                </td>
+                <td>₹{{ order.price }}</td>
+                <td>{{ order.created_at|date:"d M Y, h:i A" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No orders yet.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>About Us | VoltX</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, .85), rgba(0, 0, 0, .85)),
+            url("{% static 'images/bg.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+        }
+
+        .about-container {
+            max-width: 900px;
+            margin: 80px auto;
+            background: #121212;
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 0 30px rgba(0, 255, 213, 0.12);
+        }
+
+        .about-container h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .about-container h1 span {
+            color: #00ffd5;
+        }
+
+        .about-container p {
+            line-height: 1.8;
+            font-size: 15px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature-box {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .feature-box h3 {
+            color: #00ffd5;
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {%include 'nav.html'%}
+
+    <div class="about-container">
+        <h1>About <span>VoltX</span></h1>
+
+        <p>
+            VoltX Electronics is a modern e-commerce platform focused on delivering
+            next-generation electronic products with performance, reliability,
+            and innovation at its core.
+        </p>
+
+        <p>
+            Founded with a passion for technology, VoltX aims to make premium
+            gadgets accessible to everyone while maintaining quality,
+            transparency, and customer satisfaction.
+        </p>
+
+        <p>
+            This platform is built using Django and modern web technologies,
+            designed as a scalable solution for real-world e-commerce needs.
+        </p>
+
+        <div class="features">
+            <div class="feature-box">
+                <h3>⚡ Fast Delivery</h3>
+                <p>Quick and reliable delivery across multiple locations.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>🔒 Secure Platform</h3>
+                <p>Your data and transactions are safe with us.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>💡 Innovation</h3>
+                <p>Cutting-edge products built for the future.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+{%include 'footer.html'%}
+
+</html>

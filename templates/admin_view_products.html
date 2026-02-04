@@ -1,0 +1,61 @@
+{% include "admin_nav.html" %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>View Products | Admin</title>
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial;
+            padding: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #333;
+        }
+
+        img {
+            width: 60px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>All Products</h2>
+
+    <table>
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+        </tr>
+
+        {% for product in products %}
+        <tr>
+            <td><img src="{{ product.image.url }}"></td>
+            <td>{{ product.name }}</td>
+            <td>₹{{ product.price }}</td>
+            <td>{{ product.stock }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No products added</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration | VoltX</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0e0e0e;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #fff;
+        }
+
+
+        .register-box {
+            background: #161616;
+            padding: 40px;
+            width: 360px;
+            border-radius: 12px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .register-box h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .register-box input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: #0e0e0e;
+            border: 1px solid #2a2a2a;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .register-box input[type="file"] {
+            padding: 8px;
+            background: none;
+            border: none;
+        }
+
+        .register-box button {
+            width: 100%;
+            padding: 12px;
+            background: #00ffd5;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .register-box button:hover {
+            background: #00e6c0;
+        }
+
+        .register-box p {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        .register-box a {
+            color: #00ffd5;
+            text-decoration: none;
+        }
+
+        .page-content {
+            min-height: calc(100vh - 70px);
+            /* navbar height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    {%include 'nav.html'%}
+    <div class="page-content">
+        <div class="register-box">
+            <h2>Create Account</h2>
+            {% if messages %}
+            {% for message in messages %}
+            <div class="error">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data" action="{% url 'add_user' %}">
+                {% csrf_token %}
+
+                <input type="text" name="username" placeholder="Username" required>
+
+                <input type="email" name="email" placeholder="Email" required>
+
+                <input type="password" name="password" placeholder="Password" required>
+
+                <label style="font-size:13px;color:#aaa;">Profile Picture</label>
+                <input type="file" name="profile_pic" accept="image/*">
+
+                <button type="submit">Register</button>
+            </form>
+
+            <p>Already have an account?
+                <a href="{% url 'login' %}">Login</a>
+            </p>
+        </div>
+    </div>
+
+</body>
+
+</html>

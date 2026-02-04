@@ -1,0 +1,52 @@
+{% include "admin_nav.html" %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Product | Admin</title>
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial;
+            padding: 40px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            background: #1e1e1e;
+            border: none;
+            color: white;
+        }
+
+        button {
+            padding: 12px;
+            background: #00ffd5;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Add Product</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Product name" required>
+        <input type="number" step="0.01" name="price" placeholder="Price" required>
+        <input type="number" name="stock" placeholder="Stock quantity" required>
+        <textarea name="description" placeholder="Description"></textarea>
+        <input type="file" name="image" required>
+        <button type="submit">Add Product</button>
+    </form>
+
+</body>
+
+</html>

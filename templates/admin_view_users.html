@@ -1,0 +1,88 @@
+{% include "admin_nav.html" %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Admin | Users</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0e0e0e;
+            color: white;
+            padding: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #333;
+            text-align: left;
+        }
+
+        th {
+            background: #111;
+            color: #00ffd5;
+        }
+
+        tr:hover {
+            background: #1a1a1a;
+        }
+
+        a {
+            color: #00ffd5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>👥 Registered Users</h2>
+
+    <a href="{% url 'admin_dashboard' %}">⬅ Back to Dashboard</a>
+
+    <table>
+        <tr>
+            <th>Avatar</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Joined</th>
+            <th>Admin</th>
+        </tr>
+
+        {% for user in users %}
+        <tr>
+            <td>
+                {% if user.profile.profile_pic %}
+                <img src="{{ user.profile.profile_pic.url }}" style="width:40px;height:40px;border-radius:50%;">
+                {% else %}
+                <span>—</span>
+                {% endif %}
+            </td>
+
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.date_joined|date:"d M Y" }}</td>
+
+            <td>
+                {% if user.is_staff %} ✅ {% else %} ❌ {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No users found</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+{% include "nav.html" %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Orders | VoltX</title>
+    <style>
+        body {
+            background: #0e0e0e;
+            color: #fff;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .orders-container {
+            width: 80%;
+            margin: 40px auto;
+        }
+
+        .orders-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00ffd5;
+        }
+
+        .order-card {
+            background: #161616;
+            border: 1px solid #2a2a2a;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .order-card img {
+            width: 120px;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .order-card p {
+            margin: 6px 0;
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        .order-card span {
+            color: #00ffd5;
+            font-weight: bold;
+        }
+
+        .no-orders {
+            text-align: center;
+            margin-top: 50px;
+            color: #aaa;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orders-container">
+        <h2>My Orders</h2>
+
+        {% for order in orders %}
+        <div class="order-card">
+            <img src="{{ order.product.image.url }}" width="120">
+
+            <h3>{{ order.product.name }}</h3>
+
+            <p><strong>Price:</strong> ₹{{ order.price }}</p>
+
+            <p>
+                <strong>Ordered On:</strong>
+                {{ order.created_at|date:"d M Y, h:i A" }}
+            </p>
+        </div>
+
+        {% empty %}
+        <div class="no-orders">
+            You haven’t placed any orders yet.
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+
+</html>

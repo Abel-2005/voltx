@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us | VoltX</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, .8), rgba(0, 0, 0, .8)),
+            url("{% static 'images/bg.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-container {
+            max-width: 520px;
+            margin: auto;
+            background: #121212;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 0 25px rgba(0, 255, 213, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        h2 span {
+            color: #00ffd5;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #1e1e1e;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 6px;
+            outline: none;
+            resize: none;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #00ffd5;
+        }
+
+        textarea {
+            height: 120px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #00ffd5;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        button:hover {
+            box-shadow: 0 0 12px #00ffd5;
+        }
+
+        .info {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+    {%include 'nav.html'%}
+
+    <div class="contact-container">
+        <h2>Contact <span>VoltX</span></h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="tel" name="mobile" placeholder="Mobile Number" required>
+            <textarea name="message" placeholder="Your Query" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+        <div class="info">
+            We usually respond within 24 hours.
+        </div>
+    </div>
+    {% include 'footer.html' %}
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile | VoltX</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0e0e0e;
+            color: #fff;
+        }
+
+        .profile-wrapper {
+            min-height: calc(100vh - 140px);
+            /* navbar + footer */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-card {
+            background: #161616;
+            width: 420px;
+            padding: 40px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0, 255, 213, 0.12);
+        }
+
+        .profile-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #2a2a2a;
+            margin-bottom: 20px;
+            border: 3px solid #00ffd5;
+        }
+
+        .profile-card h2 {
+            margin: 10px 0 5px;
+            font-weight: 600;
+        }
+
+        .profile-card p {
+            margin: 0;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .divider {
+            height: 1px;
+            background: #2a2a2a;
+            margin: 25px 0;
+        }
+
+        .profile-actions a {
+            display: block;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-orders {
+            background: #00ffd5;
+            color: #000;
+        }
+
+        .btn-orders:hover {
+            box-shadow: 0 0 12px #00ffd5;
+        }
+
+        .btn-logout {
+            background: #222;
+            color: #ff4d4d;
+            border: 1px solid #333;
+        }
+
+        .btn-logout:hover {
+            background: #2a2a2a;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include "nav.html" %}
+
+    <div class="profile-wrapper">
+        <div class="profile-card">
+
+            {% if profile.profile_pic %}
+            <img src="{{ profile.profile_pic.url }}" class="profile-avatar">
+            {% else %}
+            <img src="{% static 'images/default-avatar.png' %}" class="profile-avatar">
+            {% endif %}
+
+            <h2>{{ request.user.username }}</h2>
+            <p>{{ request.user.email }}</p>
+
+            <div class="divider"></div>
+
+            <div class="profile-actions">
+                <a href="{% url 'my_orders' %}" class="btn-orders">My Orders</a>
+                <a href="{% url 'logout' %}" class="btn-logout">Logout</a>
+            </div>
+
+        </div>
+    </div>
+
+    {% include "footer.html" %}
+
+</body>
+
+</html>

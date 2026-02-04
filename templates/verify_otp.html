@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Verify OTP | VoltX</title>
+    <style>
+        body {
+            margin: 0;
+            background: #0e0e0e;
+            font-family: Arial;
+            color: white;
+        }
+
+        .box {
+            width: 360px;
+            margin: 140px auto;
+            background: #121212;
+            padding: 40px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            background: #1e1e1e;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 6px;
+            text-align: center;
+            letter-spacing: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #00ffd5;
+            border: none;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    {% include "nav.html" %}
+
+    <div class="box">
+        <h2>Verify <span style="color:#00ffd5;">OTP</span></h2>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="otp" placeholder="Enter OTP" required>
+            <button type="submit">Verify</button>
+
+        </form>
+
+    </div>
+</body>
+
+</html>
